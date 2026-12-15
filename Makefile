@@ -1,5 +1,6 @@
 SHELL := /bin/bash
 ENV ?= dev
+BOOTSTRAP_PG_PASSWORD ?= $(error Set BOOTSTRAP_PG_PASSWORD before running 'make db')
 CLUSTER := devsecops-demo
 RUN = @echo "+ $(1)" && $(1)
 
@@ -23,7 +24,7 @@ select-app: ## choose the stand-in or a real application (ARGS=--help for flags)
 	$(call RUN,./scripts/select-app.sh $(ARGS))
 
 db: ## start Postgres and configure it with Ansible
-	$(call RUN,docker run -d --name demo-postgres -e POSTGRES_PASSWORD=bootstrap -p 5432:5432 postgres:16-alpine)
+	$(call RUN,docker run -d --name demo-postgres -e POSTGRES_PASSWORD=$(BOOTSTRAP_PG_PASSWORD) -p 5432:5432 postgres:16-alpine)
 	@sleep 5
 	$(call RUN,ansible-playbook -i ansible/inventory/hosts.ini ansible/site.yml)
 

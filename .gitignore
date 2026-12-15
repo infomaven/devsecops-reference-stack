@@ -8,6 +8,8 @@
 age.key
 __pycache__/
 .venv/
+ansible/group_vars/vault.yml
+.vault-password
 
 # macOS Finder metadata and VS Code Local History extension backups
 .DS_Store
